@@ -1,0 +1,93 @@
+#screen-game {
+  background: #000010;
+  display: none;
+  flex-direction: column;
+  padding: 0;
+}
+
+#screen-game.active {
+  display: flex;
+}
+
+.game-header {
+  flex: 0 0 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: rgba(0, 0, 16, 0.85);
+  border-bottom: 1px solid #1e1b4b;
+  z-index: 10;
+}
+
+.stage-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #818cf8;
+  text-shadow: 0 0 8px #4f46e5;
+}
+
+#btn-pause {
+  width: 40px;
+  height: 40px;
+  background: rgba(79, 70, 229, 0.2);
+  border: 1px solid #4f46e5;
+  color: #818cf8;
+  border-radius: 10px;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+  #btn-pause {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: auto;
+  }
+
+#game-canvas {
+  flex: 1;
+  display: block;
+  width: 100%;
+  touch-action: none;
+}
+
+.game-footer {
+  flex: 0 0 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 16, 0.85);
+  border-top: 1px solid #1e1b4b;
+  padding: 0 12px;
+}
+
+/* ミニマップ */
+#minimap-container {
+  position: absolute;
+  top: 58px;
+  right: 12px;
+  width: 160px;
+  height: 160px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid rgba(129, 140, 248, 0.6);
+  box-shadow: 0 0 12px rgba(79, 70, 229, 0.5), inset 0 0 6px rgba(0,0,0,0.6);
+  background: rgba(0, 0, 20, 0.85);
+  z-index: 20;
+  pointer-events: none;
+}
+
+#minimap-canvas {
+  width: 160px;
+  height: 160px;
+  display: block;
+}
+
+.game-footer p {
+  font-size: 0.72rem;
+  color: #475569;
+  text-align: center;
+  letter-spacing: 0.02em;
+}

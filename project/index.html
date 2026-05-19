@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>ボール転がしゲーム SPACE編</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/title.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/pause.css" />
+  <link rel="stylesheet" href="css/clear.css" />
+</head>
+<body>
+
+  <!-- タイトル画面 -->
+  <div id="screen-title" class="screen active">
+    <div class="title-content">
+      <h1 class="title-main">ボール転がしゲーム</h1>
+      <h2 class="title-sub">SPACE編</h2>
+      <div class="title-buttons">
+        <button id="btn-start">スタート</button>
+        <button id="btn-settings">設定</button>
+      </div>
+    </div>
+    <div class="title-stars" id="title-stars"></div>
+  </div>
+
+  <!-- 設定画面 -->
+  <div id="screen-settings" class="screen">
+    <div class="settings-panel">
+      <h2>設定</h2>
+      <div class="setting-item">
+        <label>BGM音量</label>
+        <input type="range" id="bgm-volume" min="0" max="1" step="0.01" value="0.7" />
+        <span id="bgm-vol-display">70%</span>
+      </div>
+      <div class="setting-item">
+        <label>効果音(SE)音量</label>
+        <input type="range" id="se-volume" min="0" max="1" step="0.01" value="0.8" />
+        <span id="se-vol-display">80%</span>
+      </div>
+      <div class="setting-desc">
+        <h3>操作方法</h3>
+        <p>📱 スマホ: スワイプで迷路を傾ける</p>
+        <p>💻 PC: WASD または 矢印キーで傾ける</p>
+        <p>⏸ ポーズ: 左上ボタン / ESCキー</p>
+      </div>
+      <button id="btn-settings-back">タイトルへ戻る</button>
+    </div>
+  </div>
+
+  <!-- ゲーム画面 -->
+  <div id="screen-game" class="screen">
+    <div class="game-header">
+      <span class="stage-label">STAGE 1</span>
+      <button id="btn-pause">Ⅱ</button>
+      <!-- minimap-container の div は削除し、canvas だけ残す -->
+<canvas id="minimap" width="140" height="140"
+  style="position:absolute; top:12px; right:12px; z-index:10; border-radius:50%;"></canvas>
+
+    </div>
+    <canvas id="game-canvas"></canvas>
+
+    <div class="game-footer">
+      <p>📱 スマホ: スワイプ &nbsp;/&nbsp; 💻 PC: WASDキー &nbsp;で迷路を傾けてボールを転がします</p>
+    </div>
+  </div>
+
+  <!-- ポーズ画面 -->
+  <div id="screen-pause" class="screen">
+    <div class="pause-overlay">
+      <div class="pause-panel">
+        <h2>PAUSE</h2>
+        <button id="btn-resume">ゲームに戻る</button>
+        <button id="btn-pause-to-title">タイトルへ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- クリア画面 -->
+  <div id="screen-clear" class="screen">
+    <div class="clear-content">
+      <h1 class="clear-title">STAGE CLEAR</h1>
+      <div class="clear-stars">✦ ✦ ✦</div>
+      <div class="clear-buttons">
+        <button id="btn-retry">もう一回</button>
+        <button id="btn-clear-to-title">タイトルへ</button>
+      </div>
+    </div>
+  </div>
+  
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+      "three/examples/jsm/loaders/GLTFLoader.js": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/loaders/GLTFLoader.js"
+    }
+  }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
+
